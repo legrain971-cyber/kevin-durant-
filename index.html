@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <meta name="description" content="Découvrez Kevin Durant : son parcours, ses exploits et son héritage dans le basket.">
+    <title>Kevin Durant — L’art de s’élever</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5f3ed;
+        --muted: #a4a69e;
+        --paper: #101311;
+        --panel: #191d19;
+        --accent: #d7ff54;
+        --line: rgba(245, 243, 237, .14);
+        --serif: Georgia, "Times New Roman", serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+      .topbar {
+        position: absolute;
+        z-index: 5;
+        inset: 0 0 auto;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+      }
+      .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+      .brand-mark {
+        display: grid; width: 36px; height: 36px; place-items: center;
+        border: 1px solid var(--accent); color: var(--accent); font-size: 12px; letter-spacing: 0;
+      }
+      .nav-links { display: flex; align-items: center; gap: 36px; color: #d2d3cd; font-size: 12px; }
+      .nav-links a { transition: color .2s ease; }
+      .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+      .nav-note { color: var(--accent); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+      .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 9px 12px; }
+
+      .hero {
+        position: relative; display: flex; min-height: 730px; align-items: center; overflow: hidden;
+        background:
+          radial-gradient(ellipse at 74% 44%, rgba(116, 135, 71, .21), transparent 34%),
+          linear-gradient(110deg, #101311 0%, #151a16 55%, #20251b 100%);
+      }
+      .hero::after {
+        position: absolute; inset: 0; content: ""; pointer-events: none; opacity: .14;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      }
+      .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding-top: 85px; }
+      .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+      .eyebrow::before { width: 30px; height: 1px; background: var(--accent); content: ""; }
+      h1 { margin: 24px 0 20px; font-family: var(--serif); font-size: clamp(58px, 8vw, 104px); font-weight: 400; letter-spacing: -.065em; line-height: .91; }
+      h1 span { display: block; color: var(--accent); font-style: italic; }
+      .hero-copy { max-width: 430px; color: #b8bbb2; font-size: 15px; line-height: 1.8; }
+      .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 34px; }
+      .button { display: inline-flex; min-height: 48px; align-items: center; gap: 14px; padding: 0 19px; background: var(--accent); color: #12160e; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s; }
+      .button:hover { transform: translateY(-2px); background: #e4ff91; }
+      .text-link { color: #d5d7cf; font-size: 12px; }
+      .text-link span { padding-left: 7px; color: var(--accent); }
+
+      .visual { position: relative; min-height: 460px; display: grid; place-items: center; }
+      .visual::before {
+        position: absolute; width: min(39vw, 470px); aspect-ratio: 1; border: 1px solid rgba(215,255,84,.34);
+        border-radius: 50%; content: "";
+      }
+      .visual::after {
+        position: absolute; width: min(31vw, 370px); aspect-ratio: 1; border: 1px solid rgba(245,243,237,.18);
+        border-radius: 50%; content: "";
+      }
+      .jersey-number {
+        position: relative; z-index: 1; color: rgba(245,243,237,.92); font-size: clamp(230px, 31vw, 390px);
+        font-weight: 900; letter-spacing: -.12em; line-height: .8; text-shadow: 16px 18px 0 rgba(0,0,0,.2);
+      }
+      .jersey-number::after { position: absolute; inset: 0; color: transparent; content: "35"; -webkit-text-stroke: 1px rgba(215,255,84,.55); transform: translate(10px, 8px); z-index: -1; }
+      .visual-label { position: absolute; right: 4%; bottom: 11%; color: var(--accent); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl; }
+      .orbit-label { position: absolute; top: 16%; left: 3%; color: #bec1b5; font-family: var(--serif); font-size: 14px; font-style: italic; transform: rotate(-12deg); }
+      .hero-index { position: absolute; right: 0; bottom: 28px; color: rgba(255,255,255,.48); font-size: 10px; letter-spacing: .15em; }
+
+      .facts { border-block: 1px solid var(--line); background: #151915; }
+      .fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .fact { min-height: 138px; display: flex; align-items: center; gap: 18px; padding: 25px 24px; border-right: 1px solid var(--line); }
+      .fact:first-child { padding-left: 0; }
+      .fact:last-child { border: 0; }
+      .fact strong { color: var(--accent); font-family: var(--serif); font-size: 42px; font-weight: 400; letter-spacing: -.05em; }
+      .fact span { max-width: 110px; color: #b5b8af; font-size: 11px; line-height: 1.6; }
+
+      section.content { padding-block: 112px; }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 48px; }
+      .section-kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+      h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); font-weight: 400; letter-spacing: -.045em; }
+      .section-intro { max-width: 350px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      .story-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 20px; }
+      .story-card { min-height: 320px; position: relative; overflow: hidden; padding: 34px; background: var(--panel); }
+      .story-card.featured { background: linear-gradient(145deg, #252b20, #191d19 73%); }
+      .story-card .card-number { color: rgba(215,255,84,.72); font-size: 10px; letter-spacing: .18em; }
+      .story-card h3 { max-width: 380px; margin: 74px 0 14px; font-family: var(--serif); font-size: 33px; font-weight: 400; letter-spacing: -.03em; }
+      .story-card p { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+      .card-decoration { position: absolute; right: -9px; bottom: -88px; color: rgba(215,255,84,.08); font-family: var(--serif); font-size: 300px; line-height: 1; }
+      .story-card:not(.featured) .card-decoration { color: rgba(245,243,237,.05); }
+      .quote { margin-top: 18px; color: var(--accent); font-family: var(--serif); font-size: 14px; font-style: italic; }
+
+      .journey { background: #171a17; }
+      .timeline { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 58px; border-top: 1px solid rgba(215,255,84,.45); }
+      .era { position: relative; padding: 28px 20px 0 0; }
+      .era::before { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 50%; background: #171a17; content: ""; }
+      .era time { color: var(--accent); font-size: 10px; letter-spacing: .13em; }
+      .era h3 { margin: 14px 0 8px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+      .era p { max-width: 185px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+      .closing { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding-block: 86px; }
+      .closing h2 { max-width: 650px; }
+      .closing .button { white-space: nowrap; }
+      footer { border-top: 1px solid var(--line); color: #858980; font-size: 10px; letter-spacing: .06em; }
+      .footer-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .footer-mark { color: var(--ink); font-weight: 800; letter-spacing: .14em; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 36px, 560px); }
+        .nav { min-height: 70px; }
+        .nav-note { display: none; }
+        .menu-toggle { display: block; }
+        .nav-links {
+          position: absolute; top: 69px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch;
+          gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid var(--line); background: #141714;
+        }
+        .nav-links.is-open { display: flex; }
+        .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .nav-links a:last-child { border: 0; }
+        .hero { min-height: auto; }
+        .hero-grid { grid-template-columns: 1fr; gap: 0; padding-top: 135px; padding-bottom: 30px; }
+        .hero-copy { max-width: 400px; }
+        .visual { min-height: 300px; margin-top: 6px; }
+        .visual::before { width: min(68vw, 350px); }
+        .visual::after { width: min(54vw, 280px); }
+        .jersey-number { font-size: min(60vw, 310px); }
+        .visual-label { right: 9%; bottom: 8%; }
+        .orbit-label { top: 12%; left: 9%; }
+        .hero-index { bottom: 16px; }
+        .fact-grid { grid-template-columns: repeat(2, 1fr); }
+        .fact { min-height: 105px; padding: 18px 14px; border-bottom: 1px solid var(--line); }
+        .fact:first-child { padding-left: 14px; }
+        .fact:nth-child(2) { border-right: 0; }
+        .fact:nth-child(3), .fact:nth-child(4) { border-bottom: 0; }
+        .fact strong { font-size: 36px; }
+        section.content { padding-block: 76px; }
+        .section-head { display: block; margin-bottom: 30px; }
+        .section-intro { margin-top: 18px; }
+        .story-grid { grid-template-columns: 1fr; }
+        .story-card { min-height: 285px; padding: 28px; }
+        .story-card h3 { margin-top: 56px; }
+        .timeline { grid-template-columns: 1fr; gap: 0; margin: 38px 0 0 5px; border-top: 0; border-left: 1px solid rgba(215,255,84,.45); }
+        .era { min-height: 116px; padding: 0 0 25px 24px; }
+        .era::before { top: 0; left: -5px; }
+        .era h3 { margin-top: 9px; }
+        .closing { grid-template-columns: 1fr; padding-block: 65px; }
+        .closing .button { justify-self: start; }
+        .footer-inner { min-height: 92px; flex-wrap: wrap; justify-content: flex-start; padding-block: 20px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Navigation principale">
+        <a class="brand" href="#accueil" aria-label="Kevin Durant, accueil">
+          <span class="brand-mark">KD</span><span>KEVIN DURANT</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#histoire">Son histoire</a>
+          <a href="#palmares">Palmarès</a>
+          <a href="#parcours">Parcours</a>
+        </div>
+        <span class="nav-note">L’art de s’élever</span>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-grid wrap">
+          <div>
+            <div class="eyebrow">Une carrière hors normes</div>
+            <h1>Plus haut.<span>Plus loin.</span></h1>
+            <p class="hero-copy">Kevin Durant a redéfini le jeu à sa manière : une envergure unique, une adresse remarquable et une détermination qui traverse les générations.</p>
+            <div class="hero-actions">
+              <a class="button" href="#histoire">Découvrir son histoire <span aria-hidden="true">↘</span></a>
+              <a class="text-link" href="#palmares">Son palmarès <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="visual" aria-label="Illustration graphique du numéro 35 de Kevin Durant">
+            <span class="orbit-label">Built different</span>
+            <span class="jersey-number" aria-hidden="true">35</span>
+            <span class="visual-label">Brooklyn · Seattle · Paris</span>
+          </div>
+          <span class="hero-index">01 — 03</span>
+        </div>
+      </section>
+
+      <section class="facts" id="palmares" aria-label="Quelques chiffres">
+        <div class="fact-grid wrap">
+          <div class="fact"><strong>2007</strong><span>Débuts en NBA, après une saison universitaire exceptionnelle</span></div>
+          <div class="fact"><strong>4×</strong><span>Médaille d’or olympique avec Team USA</span></div>
+          <div class="fact"><strong>2×</strong><span>Champion NBA et MVP des Finales</span></div>
+          <div class="fact"><strong>30K+</strong><span>Points inscrits en carrière NBA</span></div>
+        </div>
+      </section>
+
+      <section class="content wrap" id="histoire">
+        <div class="section-head">
+          <div><div class="section-kicker">Le joueur, au-delà des chiffres</div><h2>Un talent. Une signature.</h2></div>
+          <p class="section-intro">De Washington aux plus grandes scènes du basket, KD a imposé un style qui lui appartient — aussi élégant qu’inarrêtable.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card featured">
+            <span class="card-number">01 / LE SCOREUR</span>
+            <h3>Une adresse sans compromis.</h3>
+            <p>À près de 2,10 m, il combine la portée d’un intérieur au toucher d’un arrière. Son tir en suspension est devenu l’une des signatures les plus reconnaissables de la NBA.</p>
+            <span class="card-decoration" aria-hidden="true">35</span>
+          </article>
+          <article class="story-card">
+            <span class="card-number">02 / LE COMPÉTITEUR</span>
+            <h3>Briller quand tout se joue.</h3>
+            <p>MVP de la saison régulière en 2014, puis double champion et double MVP des Finales : Durant a marqué les plus grands rendez-vous de son empreinte.</p>
+            <div class="quote">L’exigence, toujours.</div>
+            <span class="card-decoration" aria-hidden="true">KD</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="journey content" id="parcours">
+        <div class="wrap">
+          <div class="section-head">
+            <div><div class="section-kicker">Les grandes étapes</div><h2>Un parcours singulier.</h2></div>
+            <p class="section-intro">Des premières saisons à Seattle aux sommets olympiques, chaque chapitre a façonné une légende du jeu.</p>
+          </div>
+          <div class="timeline">
+            <article class="era"><time>2007 — 2016</time><h3>Seattle · OKC</h3><p>Rookie of the Year, quatre titres de meilleur marqueur et une première finale NBA.</p></article>
+            <article class="era"><time>2016 — 2019</time><h3>Golden State</h3><p>Deux titres NBA et deux trophées de MVP des Finales.</p></article>
+            <article class="era"><time>2019 — 2023</time><h3>Brooklyn</h3><p>Un nouveau chapitre, marqué par son retour au plus haut niveau.</p></article>
+            <article class="era"><time>2023 — 2025</time><h3>Phoenix</h3><p>Une nouvelle aventure dans l’Ouest et une place parmi les meilleurs marqueurs de l’histoire.</p></article>
+            <article class="era"><time>Depuis 2025</time><h3>Nouvel horizon</h3><p>Un parcours qui continue, porté par la même ambition de gagner.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing wrap">
+        <div><div class="section-kicker">La suite s’écrit encore</div><h2>Le jeu avance. KD aussi.</h2></div>
+        <a class="button" href="#accueil">Revenir en haut <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner wrap">
+        <span class="footer-mark">KD / 35</span>
+        <span>Un hommage à une carrière exceptionnelle.</span>
+        <span>Fait pour les passionnés de basket.</span>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#nav-links");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menu.classList.toggle("is-open", !isOpen);
+      });
+
+      menu.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          menuButton.setAttribute("aria-expanded", "false");
+          menu.classList.remove("is-open");
+        }
+      });
+    </script>
+  </body>
+</html>
